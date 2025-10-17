@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <title>Page Title</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <style>
+
+    </style>
+</head>
+
+<body>
+
+    <div class="rightDiv">
+        <header>
+            <div class="header">
+                <div class="loginbuttons">
+                    <div class="upperbutton"><a href="#">Home</a></div>
+                    <div class="upperbutton"><a href="#">Feeding Stations</a></div>
+                    <div class="upperbutton"><a href="#">Volunteers</a></div>
+                    <div class="upperbutton" style="flex-grow: 1"><a href="#">Contact Us</a></div>
+                    <div class="dropdown">
+                        <img class="dropbtn" src="static/images/avatars/avatar({{avatarNum}}).jpeg">
+                        <div class="dropdown-content">
+                            <a href="/#">Settings</a>
+                            <a href="/resetpassword">Reset Password</a>
+                            <a href="/Logout">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="path">
+                <div>Home</div>
+                <div>/</div>
+                <div>Dashboard</div>
+            </div>
+        </header>
+        <section class="body">
+            <div class="fullBoard">
+                <div class="dashboard">
+                    <div class="boardContainer">
+                        <div class="boardSection">
+                            <h1 style="width: 100%;" class="boardHeader">Stations Status</h1>
+                            {{#each locations}}
+                            <div class="boardData">
+                                <h1>{{this.link}} Food:</h1>
+                                <p>{{this.foodLevel}}</p>
+                            </div>
+                            <div class="boardData">
+                                <h1>{{this.link}} Water:</h1>
+                                <p>{{this.waterLevel}}</p>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+
+                </div>
+                <div class="dashboard">
+                    <div class="boardContainer">
+                        <div class="boardSection">
+                            <h1 style="width: 100%;" class="boardHeader">Urgent Items</h1>
+                            {{#each reportsData}}
+                            <div class="boardData">
+                                <h1>{{this.location}} Health:</h1>
+                                <button class="issueNumber">{{this.health}}</button>
+                            </div>
+                            <div class="boardData">
+                                <h1>{{this.location}} Damage:</h1>
+                                <button class="issueNumber">{{this.damage}}</button>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="graphs">
+                <div class="graphContainer">
+                    <div class="graphHeader">
+                        <h1>Food Status:</h1>
+                    </div>
+                    <div class="graph">
+                        <canvas id="food"></canvas>
+                    </div>
+                </div>
+                <div class="graphContainer">
+                    <div class="graphHeader">
+                        <h1>Water Status:</h1>
+                    </div>
+                    <div class="graph">
+                        <canvas id="water"></canvas>
+                    </div>
+                </div>
+                <div class="graphContainer" style="width: 95%;">
+                    <div class="graphHeader">
+                        <h1>Number of Cats:</h1>
+                    </div>
+                    <div class="graph">
+                        <canvas id="cats"></canvas>
+                    </div>
+                </div>
+            </div>
+            <span style="display: none;" id="labels">{{graphData.labels}}</span>
+            <span style="display: none;" id="foodData">{{graphData.foodData}}</span>
+            <span style="display: none;" id="waterData">{{graphData.waterData}}</span>
+            <span style="display: none;" id="catsData">{{graphData.catsData}}</span>
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <script>
+                const food = document.getElementById('food');
+                const water = document.getElementById('water');
+                const cats = document.getElementById('cats');
+                const label = document.getElementById("labels").innerHTML.split(",")
+                console.log(document.getElementById("labels").innerHTML.split(","))
+
+                new Chart(food, {
+                    type: 'bar',
+                    data: {
+                        labels: label,
+                        datasets: [{
+                            label: 'Food Placed (Kg)',
+                            data: document.getElementById("foodData").innerHTML.split(","),
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            },
+                            title: {
+                                display: true,
+                                text: 'Food Status'
+                            }
+                        }
+                    }
+                });
+
+                new Chart(water, {
+                    type: 'bar',
+                    data: {
+                        labels: label,
+                        datasets: [{
+                            label: 'Water Placed (L)',
+                            data: document.getElementById("waterData").innerHTML.split(","),
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            },
+                            title: {
+                                display: true,
+                                text: 'Water Status'
+                            }
+                        }
+                    },
+                });
+
+                new Chart(cats, {
+                    type: 'bar',
+                    data: {
+                        labels: label,
+                        datasets: [{
+                            label: 'Number of Cats',
+                            data: document.getElementById("catsData").innerHTML.split(","),
+                            borderWidth: 1
+                        },
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            },
+                            title: {
+                                display: true,
+                                text: 'Number of Cats'
+                            }
+                        }
+                    },
+                });
+            </script>
+        </section>
+        {{#if msg}}
+        <div class="flash" id="flash">
+            <p style="padding: 15px;">{{msg}}</p>
+        </div>
+        {{/if}}
+        <script>
+            let timeout;
+            const flash = document.getElementById('flash');
+            flash.classList.toggle('show')
+            timeout = setTimeout(hideFlash, 3000)
+            function hideFlash() {
+                const flash = document.getElementById('flash');
+                flash.classList.toggle('hide')
+            }
+        </script>
+        <footer class="footer">
+
+            <div class="ms-auto">INFS 3202 Project - Winter 2024</div>
+        </footer>
+    </div>
+</body>
+
+</html>

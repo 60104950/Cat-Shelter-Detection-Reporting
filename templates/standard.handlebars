@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <title>Page Title</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+
+</head>
+
+
+<body>
+    
+    <div class="rightDiv">
+        <header>
+            <div class="header">
+                <div class="loginbuttons">
+                    <div class="upperbutton"><a href="#">Home</a></div>
+                    <div class="upperbutton"><a href="#">Feeding Stations</a></div>
+                    <div class="upperbutton"><a href="#">Volunteers</a></div>
+                    <div class="upperbutton" style="flex-grow: 1"><a href="#">Contact Us</a></div>
+                    <div class="dropdown">
+                        <img class="dropbtn" src="static/images/avatars/avatar({{avatarNum}}).jpeg">
+                        <div class="dropdown-content">
+                            <a href="/#">Settings</a>
+                            <a href="/resetpassword">Reset Password</a>
+                            <a href="/Logout">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="path">
+                <div>Home</div>
+                <div>/</div>
+                <div>Dashboard</div>
+            </div>
+        </header>
+        <section>
+            <div class="singlecard">
+                <div class="card">
+                    <img src="static/images/catsmain.jpg" alt="cats main">
+                    <div class="container">
+                        <h1>About US</h1>
+                        <p>We are a group of students from the University of Doha working on a
+                            project for the course INFS 3202. Our project is a website
+                            that allows users to post about lost or found pets. Users can search for pets and contact
+                            each
+                            other. Our goal is to help people find their lost pets and reunite them with their owners
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="border"></div>
+            <div class="multicards">
+                {{#each locations}}
+                <div class="card">
+                    <img src="static/images/{{this.photoPath}}" alt="cats main">
+                    <div class="container">
+                        <div class="titlecard">
+                            <h1>{{this.siteName}}</h1>
+                            <p style="padding: 10px 0px 15px 0px; font-weight: 600;">{{this.title}}</p>
+                        </div>
+                        <div>
+                            <h1>Site description:</h1>
+                            <p>{{this.description}}</p>
+                        </div>
+                        <div>
+                            <h1>Number of cats:</h1>
+                            <p>Typically home to around {{this.numberOfCats}} cats.</p>
+                        </div>
+                        <div>
+                            <h1>Food level:</h1>
+                            <button type="button" class="{{this.foodLevel}}">{{this.foodLevel}}</button>
+                        </div>
+                        <div>
+                            <h1>Water level:</h1>
+                            <button type="button" class="{{this.waterLevel}}">{{this.waterLevel}}</button>
+                        </div>
+                        <div>
+                            <h1>Notes:</h1>
+                            <p>{{this.notes}}</p>
+                        </div>
+                        <div class="closer">
+                            <a class="button" href="/location/{{this.link}}">Leave Post</a>
+                            <a class="button" onclick="togglePopup('{{this.link}}')">Record Information</a>
+                            <a class="button" onclick="togglePopup2('{{this.link}}')">Rport</a>
+                        </div>
+                    </div>
+                </div>
+                {{/each}}
+
+                <div class="overlay" id="popupOverlay">
+                    <div class="popup">
+                        <h1 style="padding-bottom: 20px;">Record Informations</h1>
+                        <form class="formContainer" id="form1" action="/userrecord/" method="post">
+                            <label class="label">Food Status:</label>
+                            <select class="input" id="foodlvl" name="foodlvl">
+                                <option value="">--Food Placed--</option>
+                                <option value="0">Empty</option>
+                                <option value="1">Between 0.5 to 1.5 liters</option>
+                                <option value="2.25">Between 1.5 to 3 liters</option>
+                                <option value="3.5">More than 3 liters</option>
+                            </select>
+                            <select class="input" id="foodlvl" name="foodlvl">
+                                <option value="">--Food Remaining--</option>
+                                <option value="0">Empty</option>
+                                <option value="1">Between 0.5 to 1.5 liters</option>
+                                <option value="2.25">Between 1.5 to 3 liters</option>
+                                <option value="3.5">More than 3 liters</option>
+                            </select>
+
+                            <label class="label">Water Status:</label>
+                            <select id="waterlvl" name="waterlvl" class="input">
+                                <option value="">--Water Placed--</option>
+                                <option value="0">Empty</option>
+                                <option value="1">Between 0.25 to 1 kilograms</option>
+                                <option value="2.25">Between 1 to 3 kilograms</option>
+                                <option value="3.5">More then 3 kilograms</option>
+                            </select>
+                            <select id="waterlvl" name="waterlvl" class="input">
+                                <option value="">--Food Remaining--</option>
+                                <option value="0">Empty</option>
+                                <option value="1">Between 0.25 to 1 kilograms</option>
+                                <option value="2.25">Between 1 to 3 kilograms</option>
+                                <option value="3.5">More then 3 kilograms</option>
+                            </select>
+
+                            <label class="label" for="cats">Number of Cats:</label>
+                            <select id="cats" name="cats" class="input" onchange="showOther('#cats', 'otherCats')">
+                                <option value="">--Please select an option--</option>
+                                <option value="0">Empty</option>
+                                <option value="4">Less than 5</option>
+                                <option value="8">Between 5 and 10</option>
+                                <option value="12">More than 10</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <input type="number" id="otherCats" name="cats" class="input"
+                                placeholder="Enter the Number of Cats" style="display: none;">
+                                <input type="text" value="{{csrfToken}}" name="csrfToken" hidden>
+
+                            <label class="label" for="visitDate">Day of Visit:</label>
+                            <input type="date" id="visitDate" name="visitDate" class="input"
+                                placeholder="Enter the Day of Last Visit">
+
+                            <input type="submit" class="submit">
+                        </form>
+                        <button class="close" onclick="togglePopup()">close</button>
+                    </div>
+                </div>
+                {{#if msg}}
+                    <div class="flash" id="flash">
+                    <p style="padding: 15px;">{{msg}}</p>
+                </div>
+                {{/if}}
+                <div class="overlay" id="popupOverlay2">
+                    <div class="popup">
+                        <h1 style="padding-bottom: 20px;">Report</h1>
+                        <form class="formContainer" id="form2" action="/userreport/" method="post">
+
+                            <label class="label" for="issue">Issue Type:</label>
+                            <select id="issue" name="issue" class="input">
+                                <option value="">--Please select an option--</option>
+                                <option value="health">Health Issue</option>
+                                <option value="damage">Damage to Area</option>
+                            </select>
+                            <input type="text" id="otherIssue" name="issue" class="input" placeholder="Other Issues"
+                                style="display: none;">
+
+
+                            <input type="submit" class="submit">
+                        </form>
+                        <button class="close" onclick="togglePopup2()">close</button>
+                    </div>
+                </div>
+                <script>
+                    let timeout;
+                    const flash = document.getElementById('flash');
+                    flash.classList.toggle('show')
+                    timeout = setTimeout(hideFlash, 3000)
+                    function hideFlash() {
+                        const flash = document.getElementById('flash');
+                        flash.classList.toggle('hide')
+                    }
+                </script>
+                <script>
+                    function togglePopup(link) {
+                        const overlay = document.getElementById('popupOverlay');
+                        const form = document.getElementById('form1')
+                        form.action = "/userrecord/" + link
+                        overlay.classList.toggle('show')
+                    }
+                    function togglePopup2(link) {
+                        const overlay = document.getElementById('popupOverlay2');
+                        const form = document.getElementById('form2')
+                        form.action = "/userreport/" + link
+                        overlay.classList.toggle('show');
+
+                    }
+
+                    function showOther(optionId, inputId) {
+                        const option = document.querySelector(optionId)
+                        if (option.value == 'other') {
+                            document.getElementById(inputId).style.display = 'block'
+                        } else {
+                            document.getElementById(inputId).style.display = 'none'
+                        }
+
+                    }
+                </script>
+        </section>
+        <footer class="footer">
+            <div class="ms-auto">INFS 3202 Project - Winter 2024</div>
+        </footer>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <title>Page Title</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+
+</head>
+
+<body>
+    <div class="leftDiv">
+        <div class="head"></div>
+        <div class="data">
+            <nav>
+                <ul class="leftnav">
+                    <a href="#">
+                        <li class="link">Dashboard</li>
+                    </a>
+                    <li class="title">Locations</li>
+                    {{#each locations}}
+                    <a href="/location/{{this.link}}">
+                        <li class="link">{{this.siteName}}</li>
+                    </a>
+                    {{/each}}
+                    <li class="title">Community</li>
+                    <a href="/textchats">
+                        <li class="link">Text Chat</li>
+                    </a>
+                    <a href="#">
+                        <li class="link">Reports</li>
+                    </a>
+                    <a href="#">
+                        <li class="link">Reports</li>
+                    </a>
+                </ul>
+            </nav>
+        </div>
+        <div class="taht"></div>
+    </div>
+    <div class="rightDiv">
+        <header>
+            <div class="header">
+                <div class="loginbuttons">
+                    <div class="upperbutton"><a href="#">Home</a></div>
+                    <div class="upperbutton"><a href="#">Feeding Stations</a></div>
+                    <div class="upperbutton"><a href="#">Volunteers</a></div>
+                    <div class="upperbutton" style="flex-grow: 1"><a href="#">Contact Us</a></div>
+                    <div class="spacelogin"><a href="/login">Login</a></div>
+                    <div class="spaceregister"><a href="/register">Register</a></div>
+                </div>
+            </div>
+            <div class="path">
+                <div>Home</div>
+                <div>/</div>
+                <div>Dashboard</div>
+            </div>
+        </header>
+        <section>
+            <div class="singlecard">
+                <div class="card">
+                    <img src="static/images/catsmain.jpg" alt="cats main">
+                    <div class="container">
+                        <h1>About US</h1>
+                        <p>We are a group of students from the University of Doha working on a
+                            project for the course INFS 3202. Our project is a website
+                            that allows users to post about lost or found pets. Users can search for pets and contact
+                            each
+                            other. Our goal is to help people find their lost pets and reunite them with their owners
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="border"></div>
+            <div class="multicards">
+                {{#each locations}}
+                <div class="card">
+                    <img src="static/images/{{this.photoPath}}" alt="cats main">
+                    <div class="container">
+                        <div class="titlecard">
+                            <h1>{{this.siteName}}</h1>
+                            <p style="padding: 10px 0px 15px 0px; font-weight: 600;">{{this.title}}</p>
+                        </div>
+                        <div>
+                            <h1>Site description:</h1>
+                            <p>{{this.description}}</p>
+                        </div>
+                        <div>
+                            <h1>Number of cats:</h1>
+                            <p>Typically home to around {{this.numberOfCats}} cats.</p>
+                        </div>
+                        <div>
+                            <h1>Food level:</h1>
+                            <button type="button" class="{{this.foodLevel}}">{{this.foodLevel}}</button>
+                        </div>
+                        <div>
+                            <h1>Water level:</h1>
+                            <button type="button" class="{{this.waterLevel}}">{{this.waterLevel}}</button>
+                        </div>
+                        <div>
+                            <h1>Notes:</h1>
+                            <p>{{this.notes}}</p>
+                        </div>
+                        <div class="closer">
+                            <a class="button" href="/location/{{this.link}}">Leave Post</a>
+                            <a class="button" onclick="showFlash()">Record Information</a>
+                            <a class="button" onclick="showFlash()">Rport</a>
+                        </div>
+                    </div>
+                </div>
+                {{/each}}
+                {{#if msg}}
+                <div class="flash" id="flash">
+                    <p style="padding: 15px;">{{msg}}</p>
+                </div>
+                <script>
+                    let timeout;
+                        const flash = document.getElementById('flash');
+                        flash.classList.toggle('show')
+                        timeout = setTimeout(hideFlash, 3000)
+                    function hideFlash() {
+                        const flash = document.getElementById('flash');
+                        flash.classList.toggle('hide')
+                    }
+                </script>
+                {{else}}
+                <div class="flash" id="flash">
+                    <p style="padding: 15px;">"Must Be logged In"</p>
+                </div>
+                <script>
+                    const flash = document.getElementById('flash');
+                    function showFlash() {
+                        flash.classList.remove('hide')
+                        flash.classList.toggle('show')
+                        let timeout = setTimeout(hideFlash, 1000)
+                    }
+                    function hideFlash() {
+                        flash.classList.remove('show')
+                        flash.classList.toggle('hide')
+                    }
+                </script>
+                {{/if}}
+        <footer class="footer">
+            <div class="ms-auto">INFS 3202 Project - Winter 2024</div>
+        </footer>
+    </div>
+</body>
+
+</html>

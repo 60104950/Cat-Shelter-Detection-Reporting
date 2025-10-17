@@ -1,0 +1,226 @@
+<head>
+  <style>
+    textarea {
+      width: 100%;
+      height: 50px;
+      padding: 12px 15px;
+      box-sizing: border-box;
+      border: 2px solid #ccc;
+      border-radius: 4px;
+      background-color: #f8f8f8;
+      font-size: 16px;
+      overflow: auto;
+      resize: none;
+      margin-bottom: 20px;
+    }
+
+    /* file upload button */
+    input[type="file"]::file-selector-button {
+      border-radius: 4px;
+      padding: 0 16px;
+      height: 40px;
+      cursor: pointer;
+      background-color: white;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.05);
+      margin-right: 16px;
+      transition: background-color 200ms;
+    }
+
+    /* file upload button hover state */
+    input[type="file"]::file-selector-button:hover {
+      background-color: #f3f4f6;
+    }
+
+    .textContainer {
+      display: flex;
+      flex-direction: column;
+      padding: 30px;
+      width: 60%;
+    }
+
+    .postSubmit {
+      border-radius: 4px;
+      padding: 0 16px;
+      height: 40px;
+      cursor: pointer;
+      background-color: white;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.05);
+      margin-right: 16px;
+      transition: background-color 200ms;
+    }
+
+    .postSubmit:hover {
+      background-color: #f3f4f6;
+    }
+
+    .postButtons {
+      display: flex;
+    }
+
+    .postForm {
+      margin-bottom: 50px;
+    }
+
+    .userAvatar {
+      border-radius: 50%;
+      height: 50px;
+      width: 50px;
+      margin-right: 8px;
+    }
+
+    .userPost {
+      width: 60%;
+      padding: 15px;
+      margin-bottom: 25px;
+    }
+
+    .postUserImage {
+      max-height: 400px;
+      padding: 20px;
+      height: 100%;
+    }
+
+    .userText {
+      display: flex;
+      position: relative;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 2;
+      background-color: #f1f1f1;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+      z-index: 1;
+    }
+
+
+    .dropdown-content a {
+      color: black;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+    }
+
+
+    .dropdown-content a:hover {
+      background-color: #ddd;
+    }
+
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropbtn {
+      border-radius: 50%;
+      height: 50px;
+      width: 50px;
+      cursor: pointer;
+    }
+
+    .dropdown:hover .dropbtn {
+      background-color: #3e8e41;
+    }
+
+
+
+    .userComment {
+      padding-top: 19px;
+      word-wrap: break-word;
+      max-width: 100%;
+      line-height: 1.5;
+
+    }
+  </style>
+</head>
+
+<body>
+  <div class="rightDiv">
+    <header>
+      <div class="header">
+        <div class="loginbuttons">
+          <div class="upperbutton"><a href="/">Home</a></div>
+          <div class="upperbutton"><a href="#">Feeding Stations</a></div>
+          <div class="upperbutton"><a href="#">Volunteers</a></div>
+          <div class="upperbutton" style="flex-grow: 1"><a href="#">Contact Us</a></div>
+          {{#if avatarNum}}
+          <div class="dropdown">
+            <img class="dropbtn" src="/static/images/avatars/avatar({{avatarNum}}).jpeg">
+            <div class="dropdown-content">
+              <a href="/settings">Settings</a>
+              <a href="/forgetpassword">Reset Password</a>
+              <a href="/Logout">Logout</a>
+            </div>
+          </div>
+          {{else}}
+          <div class="spacelogin"><a href="/login">Login</a></div>
+          <div class="spaceregister"><a href="/register">Register</a></div>
+          {{/if}}
+        </div>
+      </div>
+      <div class="path">
+        <div>Home</div>
+        <div>/</div>
+        <div>location</div>
+        <div>/</div>
+        <div>{{link}}</div>
+      </div>
+    </header>
+    <section>
+      <div class="postForm">
+        <form method="post" action="/location/{{link}}" enctype='multipart/form-data'>
+          <div class="textContainer">
+            <textarea name="text"></textarea>
+            <div class="postButtons">
+              <input type='file' name='submission' accept="image/png, image/jpeg">
+              {{#if csrfToken}}
+                <input type="text" value="{{csrfToken}}" name="csrfToken" hidden>
+              {{/if}}
+              <p style="opacity: 0; flex-grow: 2;">s</p>
+              <input type="submit" name="submit" class="postSubmit" value="Share">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="posts">
+        {{#each postData}}
+        <div class="userPost">
+          <div class="userText">
+            <img class="userAvatar" src="/static/images/avatars/avatar({{this.avatarNum}}).jpeg">
+            <span style="font-size: small; position:absolute; left:3.5rem;">{{this.userName}}</span>
+            <p class="userComment">{{this.comment}}</p>
+          </div>
+          {{#if this.path}}
+          <img class="postUserImage" src="/static{{this.path}}">
+          {{/if}}
+        </div>
+        {{/each}}
+      </div>
+      {{#if msg}}
+      <div class="flash" id="flash">
+        <p style="padding: 15px;">{{msg}}</p>
+      </div>
+      {{/if}}
+      <script>
+        const flash = document.getElementById('flash');
+        flash.classList.remove('hide')
+        flash.classList.toggle('show')
+        let timeout = setTimeout(hideFlash, 1000)
+        function hideFlash() {
+          flash.classList.remove('show')
+          flash.classList.toggle('hide')
+        }
+      </script>
+    </section>
+  </div>
+</body>
